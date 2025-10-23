@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE_URL } from '../../config/api';
 
 export function getSearchQuery(input) {
 
@@ -9,7 +10,7 @@ export function getSearchQuery(input) {
       withCredentials: true,
     };
   
-    return axios.get(`http://localhost:8080/api/v1/search?q=${input}`, config);
+    return axios.get(`${API_BASE_URL}/search?q=${input}`, config);
   }
     
   

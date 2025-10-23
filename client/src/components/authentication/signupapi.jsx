@@ -1,4 +1,5 @@
-import axios from 'axios'
+import axios from 'axios';
+import { API_BASE_URL } from '../../config/api';
 
 
 //register user
@@ -11,7 +12,7 @@ export function registerUserApi(form) {
       withCredentials: true,
     };
   
-    return axios.post('http://localhost:8080/api/v1/signup', form, config);
+    return axios.post(`${API_BASE_URL}/signup`, form, config);
   }
     
   
@@ -26,6 +27,6 @@ export function loginUserApi(form) {
     withCredentials: true,
   };
 
-  return axios.post('http://localhost:8080/api/v1/login', form, config);
+  return axios.post(`${API_BASE_URL}/login`, form, config);
 }
   

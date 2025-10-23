@@ -1,13 +1,13 @@
 import axios from 'axios';
 import {
-    ArrowRight,
-    Check,
-    Copy,
-    FolderKanban,
-    MoreVertical,
-    Plus,
-    Search,
-    Users
+  ArrowRight,
+  Check,
+  Copy,
+  FolderKanban,
+  MoreVertical,
+  Plus,
+  Search,
+  Users
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -45,7 +45,7 @@ export default function Project() {
   useEffect(() => {
     async function getProjectDetails() {
       try {
-        const res = await axios.post('http://localhost:8080/api/v1/getProject', {
+        const res = await axios.post(`${API_ENDPOINTS.GET_PROJECT}`, {
           email: sessionStorage.getItem('email'),
         });
         if (res?.data) {
@@ -69,7 +69,7 @@ export default function Project() {
       sessionStorage.setItem('roomID', JSON.stringify({ input, projName }));
       const email = sessionStorage.getItem('email');
       const data = { email, projectId: input, projectName: projName };
-      await axios.post('http://localhost:8080/api/v1/storeProject', data);
+      await axios.post(`${API_ENDPOINTS.STORE_PROJECT}`, data);
       toast.success('Project created successfully!');
       setTimeout(() => navigate('/text'), 1000);
     } catch (error) {

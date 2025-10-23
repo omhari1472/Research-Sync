@@ -1,13 +1,13 @@
 import {
-    ArrowLeft,
-    ChevronLeft,
-    ChevronRight,
-    Download,
-    FileText,
-    GitCommit,
-    History,
-    Settings,
-    Users
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  FileText,
+  GitCommit,
+  History,
+  Settings,
+  Users
 } from 'lucide-react';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
@@ -16,6 +16,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { io } from 'socket.io-client';
+import { SOCKET_URL } from '../config/api';
 import { getWordCount } from '../lib/utils';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { Badge } from './ui/badge';
@@ -52,7 +53,7 @@ const TextEditor = () => {
   ];
 
   useEffect(() => {
-    const s = io('http://localhost:8080');
+    const s = io(SOCKET_URL);
     setSocket(s);
     return () => s.disconnect();
   }, []);

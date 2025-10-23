@@ -1,14 +1,14 @@
 import axios from 'axios';
 import {
-    ArrowRight,
-    Clock,
-    FileText,
-    FolderKanban,
-    GitBranch,
-    Plus,
-    Search,
-    TrendingUp,
-    Users,
+  ArrowRight,
+  Clock,
+  FileText,
+  FolderKanban,
+  GitBranch,
+  Plus,
+  Search,
+  TrendingUp,
+  Users,
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -26,7 +26,7 @@ export default function Dashboard() {
   useEffect(() => {
     async function fetchProjects() {
       try {
-        const res = await axios.post('http://localhost:8080/api/v1/getProject', {
+        const res = await axios.post(`${API_ENDPOINTS.GET_PROJECT}`, {
           email: sessionStorage.getItem('email'),
         });
         if (res?.data) {

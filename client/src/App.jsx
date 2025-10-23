@@ -1,18 +1,17 @@
-import React from 'react'
-import TextEditor from './components/TextEditor'
-import { BrowserRouter as Router, Route, Routes,Navigate} from "react-router-dom";
-import Signup from './components/authentication/Signup';
-import Dashboard from './components/dashboard/Dashboard';
-import Profile from './components/UserProfie/Profile';
-import Price from './components/pricing/price';
-import {v4 as uuidV4} from 'uuid'
+import React, { useEffect, useState } from 'react';
+import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { v4 as uuidV4 } from 'uuid';
 import Login from './components/authentication/Login';
-import LandingPage from './components/landing/LandingPage';
-import QuillEditor from './components/segmentation/QuillEditor';
-import SearchOp from './components/searchquery/SearchOp';
-import Logbook from './components/logbook/Logbook';
+import Signup from './components/authentication/Signup';
 import Project from './components/createProject/Project';
-import { useEffect,useState } from 'react';
+import Dashboard from './components/dashboard/Dashboard';
+import LandingPage from './components/landing/LandingPage';
+import Logbook from './components/logbook/Logbook';
+import Price from './components/pricing/price';
+import SearchOp from './components/searchquery/SearchOp';
+import QuillEditor from './components/segmentation/QuillEditor';
+import TextEditor from './components/TextEditor';
+import Profile from './components/UserProfie/Profile';
 
 
 export default function App() {

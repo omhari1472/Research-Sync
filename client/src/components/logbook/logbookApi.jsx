@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE_URL } from '../../config/api';
 
 export function getLogbookDetails(documentId) {
 
@@ -9,7 +10,7 @@ export function getLogbookDetails(documentId) {
       withCredentials: true,
     };
   
-    return axios.get(`http://localhost:8080/api/v1/logbook/${documentId}`, config);
+    return axios.get(`${API_BASE_URL}/logbook/${documentId}`, config);
   }
     
   
