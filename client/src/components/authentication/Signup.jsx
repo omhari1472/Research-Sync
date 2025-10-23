@@ -1,137 +1,275 @@
+import { ArrowRight, Lock, Mail, User } from 'lucide-react';
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { Button } from '../ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
+import { Separator } from '../ui/separator';
 import { registerUserApi } from './signupapi';
-import { Link, useNavigate } from 'react-router-dom';
 
 export default function Signup() {
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
-  const history = useNavigate();
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
+  const [loading, setLoading] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
-  const handleInputs = ({ target }) => {
-    const { name, value } = target;
+  const handleInputs = (e) => {
+    const { name, value } = e.target;
     setForm((prevForm) => ({ ...prevForm, [name]: value }));
   };
+
+  const getPasswordStrength = (password) => {
+    if (password.length === 0) return { strength: 0, label: '', color: '' };
+    if (password.length < 6) return { strength: 25, label: 'Weak', color: 'bg-red-500' };
+    if (password.length < 10) return { strength: 50, label: 'Fair', color: 'bg-yellow-500' };
+    if (password.length < 12) return { strength: 75, label: 'Good', color: 'bg-blue-500' };
+    return { strength: 100, label: 'Strong', color: 'bg-green-500' };
+  };
+
+  const passwordStrength = getPasswordStrength(form.password);
 
   const registerUser = async (e) => {
     try {
       e.preventDefault();
-      const { name, password, email } = form;
+      setLoading(true);
+      const { name, email, password, confirmPassword } = form;
 
-      if (name.length <= 4) {
-        toast.error('Name should have more than 4 characters');
+      if (name.length === 0) {
+        toast.error('Please enter your name');
+        setLoading(false);
         return;
       }
+
+      if (email.length === 0) {
+        toast.error('Please enter your email');
+        setLoading(false);
+        return;
+      }
+
       if (password.length <= 8) {
         toast.error('Password should be greater than 8 characters');
-        return;
-      }
-      if (email.length === 0) {
-        toast.error('Please enter email');
+        setLoading(false);
         return;
       }
 
-      const { data } = await registerUserApi(form);
-      if (data?.user?.name) {
-        toast.success(`Welcome ${data.user.name}`);
-        history('/text');
+      if (password !== confirmPassword) {
+        toast.error('Passwords do not match');
+        setLoading(false);
+        return;
+      }
+
+      if (!agreedToTerms) {
+        toast.error('Please agree to the terms and conditions');
+        setLoading(false);
+        return;
+      }
+
+      const { data } = await registerUserApi({ name, email, password });
+      if (data?.user?.email) {
+        toast.success('Account created successfully!');
+        setTimeout(() => navigate('/login'), 1500);
       }
     } catch (error) {
-      if (error.message === 'Request failed with status code 400') {
-        toast.error('User already exists');
+      if (error.response?.status === 409) {
+        toast.error('Email already exists');
+      } else {
+        toast.error('An error occurred. Please try again.');
       }
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="bg-slate-600 min-h-screen flex items-center justify-center">
-      <div className="gap-5 flex max-md:flex-col max-md:items-stretch max-md:gap-0">
-        <div className="flex flex-col items-stretch w-full max-md:w-[31%] max-md:ml-0">
-          <span className="flex flex-col mt-5 items-start max-md:mt-10">
-            <div>
-              <img alt="" src="/favicon.png" />
-              <h1 className="text-4xl text-white">Research Sync</h1>
-            </div>
-            <div className="text-white text-2xl leading-20 tracking-widest self-stretch mt-14 max-md:mt-10">
-              ResearchCollab: Unifying Collaboration Efforts
-            </div>
-            <div className="text-white text-xl leading-9 tracking-widest self-stretch mt-12 max-md:mt-10">
-              Manage your research and collaborate through an all-in-one platform.
-            </div>
-          </span>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-accent-50 p-4">
+      <div className="w-full max-w-md">
+        {/* Logo */}
+        <div className="text-center mb-8">
+          <Link to="/" className="inline-flex items-center space-x-3">
+            <img src="/favicon.png" alt="Research Sync" className="h-12 w-auto" />
+            <span className="text-2xl font-bold text-slate-900">Research Sync</span>
+          </Link>
+          <p className="text-slate-600 mt-2">Create your account and start collaborating.</p>
         </div>
-        <div className="flex flex-col items-stretch w-full max-md:w-[69%] ml-5 max-md:ml-0">
-          <span className="bg-white flex-grow flex flex-col items-center p-10 rounded-[36px] max-w-full max-md:max-w-[536px] max-md:mt-10 max-md:px-5">
-            <div className="text-black text-2xl font-extrabold leading-9 tracking-widest mt-16 mb-6 max-md:max-w-full max-md:mt-10">
-              Create Account
-            </div>
-            <form onSubmit={registerUser} className="w-full max-w-md">
-              <div className="flex items-stretch justify-between gap-5 self-end mt-6 mb-6 max-md:max-w-full max-md:flex-wrap">
-                <div className="bg-white flex items-stretch justify-between gap-3 px-4 py-3 rounded-lg border border-neutral-200 max-md:pr-5">
-                  <img
-                    alt="Google Icon"
-                    loading="lazy"
-                    src="https://www.shutterstock.com/shutterstock/photos/2275269793/display_1500/stock-vector-google-popular-realistic-social-media-logotype-editorial-illustration-eps-2275269793.jpg"
-                    className="aspect-square object-contain object-center w-8 h-8 overflow-hidden shrink-0 max-w-full"
+
+        <Card className="shadow-xl">
+          <CardHeader className="space-y-1">
+            <CardTitle className="text-2xl text-center">Sign Up</CardTitle>
+            <CardDescription className="text-center">
+              Enter your information to create an account
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={registerUser} className="space-y-4">
+              {/* Name Input */}
+              <div className="space-y-2">
+                <Label htmlFor="name">Full Name</Label>
+                <div className="relative">
+                  <User className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                  <Input
+                    id="name"
+                    type="text"
+                    name="name"
+                    value={form.name}
+                    placeholder="John Doe"
+                    onChange={handleInputs}
+                    className="pl-10"
+                    required
                   />
-                  <div className="text-zinc-600 text-xs leading-9 my-auto">
-                    Sign up with Google
-                  </div>
-                </div>
-                <div className="bg-white flex items-stretch justify-between gap-3 px-4 py-3.5 rounded-lg border border-neutral-200 max-md:pr-5">
-                  <img
-                    alt="Facebook Icon"
-                    loading="lazy"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFlI_3rHTSCdcenWLKRHAl5e1G7DEI1TYSLpJthkxgaQ&s"
-                    className="aspect-square object-contain object-center w-5 overflow-hidden shrink-0 max-w-full"
-                  />
-                  <div className="text-zinc-600 text-xs leading-9 mt-1.5">
-                    Sign up with Facebook
-                  </div>
                 </div>
               </div>
-              <input
-                type="text"
-                name="name"
-                value={form.name}
-                placeholder="Full Name"
-                onChange={handleInputs}
-                className="w-full mb-4 p-3 rounded-md border border-gray-300"
-              />
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                placeholder="Email Address"
-                onChange={handleInputs}
-                className="w-full mb-4 p-3 rounded-md border border-gray-300"
-              />
-              <input
-                type="password"
-                name="password"
-                value={form.password}
-                placeholder="Password"
-                onChange={handleInputs}
-                className="w-full mb-6 p-3 rounded-md border border-gray-300"
-              />
-              <button className="bg-slate-600 text-white text-center text-base font-extrabold leading-9 w-full py-4 rounded-lg">
-                Create Account
-              </button>
+
+              {/* Email Input */}
+              <div className="space-y-2">
+                <Label htmlFor="email">Email Address</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                  <Input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    placeholder="name@example.com"
+                    onChange={handleInputs}
+                    className="pl-10"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Password Input */}
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                  <Input
+                    id="password"
+                    type="password"
+                    name="password"
+                    value={form.password}
+                    placeholder="Create a password"
+                    onChange={handleInputs}
+                    className="pl-10"
+                    required
+                  />
+                </div>
+                {/* Password Strength Indicator */}
+                {form.password && (
+                  <div className="space-y-1">
+                    <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full transition-all ${passwordStrength.color}`}
+                        style={{ width: `${passwordStrength.strength}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-slate-600">
+                      Password strength: <span className="font-medium">{passwordStrength.label}</span>
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Confirm Password Input */}
+              <div className="space-y-2">
+                <Label htmlFor="confirmPassword">Confirm Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                  <Input
+                    id="confirmPassword"
+                    type="password"
+                    name="confirmPassword"
+                    value={form.confirmPassword}
+                    placeholder="Confirm your password"
+                    onChange={handleInputs}
+                    className="pl-10"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Terms and Conditions */}
+              <div className="flex items-start space-x-2">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  checked={agreedToTerms}
+                  onChange={(e) => setAgreedToTerms(e.target.checked)}
+                  className="h-4 w-4 mt-0.5 rounded border-slate-300 text-primary focus:ring-primary"
+                />
+                <label htmlFor="terms" className="text-sm text-slate-600">
+                  I agree to the{' '}
+                  <button type="button" className="text-primary hover:underline">
+                    Terms and Conditions
+                  </button>{' '}
+                  and{' '}
+                  <button type="button" className="text-primary hover:underline">
+                    Privacy Policy
+                  </button>
+                </label>
+              </div>
+
+              {/* Sign Up Button */}
+              <Button type="submit" className="w-full" size="lg" disabled={loading}>
+                {loading ? 'Creating Account...' : 'Create Account'}
+                {!loading && <ArrowRight className="ml-2 h-4 w-4" />}
+              </Button>
+
+              {/* Divider */}
+              <div className="relative my-4">
+                <div className="absolute inset-0 flex items-center">
+                  <Separator />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-white px-2 text-slate-500">Or sign up with</span>
+                </div>
+              </div>
+
+              {/* Social Sign Up */}
+              <div className="grid grid-cols-2 gap-4">
+                <Button type="button" variant="outline" disabled>
+                  <img
+                    src="https://www.google.com/favicon.ico"
+                    alt="Google"
+                    className="h-4 w-4 mr-2"
+                  />
+                  Google
+                </Button>
+                <Button type="button" variant="outline" disabled>
+                  <img
+                    src="https://www.facebook.com/favicon.ico"
+                    alt="Facebook"
+                    className="h-4 w-4 mr-2"
+                  />
+                  Facebook
+                </Button>
+              </div>
             </form>
 
-            <div className="text-slate-600 text-base leading-9 mt-4">
-              Already have an account?{' '}
-              <Link to={'/login'} className="text-slate-600">
+            {/* Login Link */}
+            <div className="mt-6 text-center text-sm">
+              <span className="text-slate-600">Already have an account? </span>
+              <Link to="/login" className="text-primary font-medium hover:underline">
                 Log in
               </Link>
             </div>
-          </span>
+          </CardContent>
+        </Card>
+
+        {/* Back to Home */}
+        <div className="text-center mt-4">
+          <Link to="/" className="text-sm text-slate-600 hover:text-primary">
+            ← Back to home
+          </Link>
         </div>
       </div>
+
       <ToastContainer
         position="top-center"
-        autoClose={5000}
+        autoClose={3000}
         hideProgressBar={false}
         newestOnTop={false}
         closeOnClick
@@ -139,7 +277,7 @@ export default function Signup() {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-        theme="colored"
+        theme="light"
       />
     </div>
   );

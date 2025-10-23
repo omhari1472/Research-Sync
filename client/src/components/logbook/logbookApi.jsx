@@ -9,7 +9,7 @@ export function getLogbookDetails(documentId) {
       withCredentials: true,
     };
   
-    return axios.get(`http://localhost:4000/api/v1/logbook/${documentId}`, config);
+    return axios.get(`http://localhost:8080/api/v1/logbook/${documentId}`, config);
   }
     
   

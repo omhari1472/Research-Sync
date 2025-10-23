@@ -11,7 +11,7 @@ export function registerUserApi(form) {
       withCredentials: true,
     };
   
-    return axios.post('http://localhost:4000/api/v1/signup', form, config);
+    return axios.post('http://localhost:8080/api/v1/signup', form, config);
   }
     
   
@@ -26,6 +26,6 @@ export function loginUserApi(form) {
     withCredentials: true,
   };
 
-  return axios.post('http://localhost:4000/api/v1/login', form, config);
+  return axios.post('http://localhost:8080/api/v1/login', form, config);
 }
   

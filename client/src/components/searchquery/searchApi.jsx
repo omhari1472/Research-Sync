@@ -9,7 +9,7 @@ export function getSearchQuery(input) {
       withCredentials: true,
     };
   
-    return axios.get(`http://localhost:4000/api/v1/search?q=${input}`, config);
+    return axios.get(`http://localhost:8080/api/v1/search?q=${input}`, config);
   }
     
   

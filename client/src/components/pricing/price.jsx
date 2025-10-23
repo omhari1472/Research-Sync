@@ -1,289 +1,259 @@
-import React from 'react'
+import { Check, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Layout } from '../layout/Layout';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 
 export default function Price() {
-  return (
-    <div>
-    <div className="bg-slate-800 flex max-w-[800px] flex-col justify-center items-center px-16 py-12 max-md:px-5">
-      <div className="w-full max-w-[590px] mt-12 mb-12 max-md:max-w-full max-md:my-10">
-        <div className="gap-5 flex max-md:flex-col max-md:items-stretch max-md:gap-0">
-          <div className="flex flex-col items-stretch w-[33%] max-md:w-full max-md:ml-0">
-            <span className="bg-white flex w-full flex-col mx-auto p-6 rounded max-md:mt-5 max-md:px-5">
-              <span className="text-slate-900 text-center text-xs font-semibold leading-4 tracking-normal justify-center items-stretch bg-zinc-100 self-stretch px-2 py-1 rounded-sm">
-                FREE
-              </span>
-              <div className="text-black text-xs font-light self-stretch mt-2.5">
-                For all individuals and starters who
-                <br />
-                want to start with development.
-              </div>
-              <div className="bg-blue-900 self-stretch shrink-0 h-px mt-4" />
-              <div className="text-slate-900 text-4xl font-semibold leading-9 tracking-tight self-stretch mt-5">
-                ₹0
-              </div>
-              <div className="text-black text-xs font-semibold leading-3 self-stretch mt-2.5">
-                Per member, per Month
-              </div>
-              <div className="bg-blue-900 self-stretch shrink-0 h-px mt-4" />
-              <span className="self-stretch flex items-stretch justify-between gap-0.5 mt-3.5">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/6b66aabe33265479d0bb86e21e05366a6409c457e76325764bb4b09c3c053cd0?"
-                  className="aspect-square object-contain object-center w-3 overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  Every first lesson free
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/a417c41ae537f08148b03f84e250a65ac8b72417353f2453bb477b7414adfcdb?"
-                  className="aspect-[1.09] object-contain object-center w-3 overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3 my-auto">
-                  Free courses limit upto 6
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/cae9e97f1028cbc156301ebdb0b7384872638c252de6278e764d1da347fb927d?"
-                  className="aspect-[1.09] object-contain object-center w-3 overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  Free professional profile{" "}
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/86bcc057858a604beb9cb15c5d830e9729935eaf1072ce0b079c306361b41d11?"
-                  className="aspect-[1.09] object-contain object-center w-3 overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3 my-auto">
-                  Job board access
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/6fe7023c16877a04db27415c3364da01f74bbbb77c882d9d517f46206e01bfbe?"
-                  className="aspect-square object-contain object-center w-3 overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3 grow whitespace-nowrap self-start">
-                  Upgrade to earn certificates
-                </div>
-              </span>
-              <span className="text-white text-center text-xs font-bold leading-3 whitespace-nowrap justify-center items-stretch bg-black self-stretch mt-3.5 px-9 py-1 rounded-sm max-md:px-5">
-                Start free 14-day Trial
-              </span>
-              <div className="text-neutral-700 text-xs leading-3 self-center whitespace-nowrap mt-2.5">
-                No credit card required
-              </div>
-            </span>
-          </div>
-          <div className="flex flex-col items-stretch w-[33%] ml-5 max-md:w-full max-md:ml-0">
-            <span className="bg-slate-900 flex w-full flex-col mx-auto px-5 py-5 rounded max-md:mt-5 max-md:pl-5">
-              <span className="text-blue-950 text-center text-xs leading-3 justify-center items-stretch bg-amber-300 self-stretch px-2 rounded-sm">
-                Popular
-              </span>
-              <span className="text-neutral-900 text-xs font-semibold leading-4 tracking-normal justify-center items-stretch bg-zinc-100 self-stretch mt-2 px-2 py-1 rounded-sm">
-                BASIC
-              </span>
-              <div className="text-white text-xs font-light self-stretch mt-2">
-                For professionals who want to upgarde their skillset in
-                development
-              </div>
-              <div className="bg-white self-stretch shrink-0 h-px mt-4" />
-              <div className="text-white text-4xl font-semibold leading-9 tracking-tight self-stretch mt-5">
-                ₹49
-              </div>
-              <div className="text-white text-xs font-semibold leading-3 self-stretch mt-2.5">
-                Per member, per Month
-              </div>
-              <span className="self-stretch flex items-stretch justify-between gap-1 mt-8 max-md:mr-2.5">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/953cda132f0c40b91366f7dff1d1a25839bc705bb7404c4f7be0d6d0717187fc?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-white text-xs leading-3 self-center grow whitespace-nowrap my-auto">
-                  Access to our full content library
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-1 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/205f211e0bc550f8454ae5ee6f07ffe60e8492f91a2805c27b7474d9f14fd403?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-white text-xs leading-3 grow whitespace-nowrap self-start">
-                  All certificates and projects
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-1 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/a66c3015969afc3e6d34c5a596b2214ae3bda2b36e6b4351064b1b1b42889dc8?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-white text-xs leading-3">
-                  Go from zero to job ready
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-1 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/9c68b4b9dbe3777868ca1e58c1d15f7457dbe9acbbe0937d7634c3e9459c0130?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-white text-xs leading-3 grow whitespace-nowrap self-start">
-                  Our top MERN stack programs
-                </div>
-              </span>
-              <span className="self-stretch flex items-stretch justify-between gap-1 mt-2.5">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/c62f18e957206c949e6208e4ede2e974e2097949b7f045e71379c0e15f96b246?"
-                  className="aspect-[0.92] object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-white text-xs leading-3 grow whitespace-nowrap self-start">
-                  More ways to learn to code
-                </div>
-              </span>
-              <span className="text-black text-center text-xs font-bold leading-3 whitespace-nowrap justify-center items-stretch bg-green-400 self-stretch mt-3.5 px-9 py-1 rounded-sm max-md:px-5">
-                Start free 14-day Trial
-              </span>
-              <div className="text-zinc-400 text-xs leading-3 self-center whitespace-nowrap mt-2.5">
-                No credit card required
-              </div>
-            </span>
-          </div>
-          <div className="flex flex-col items-stretch w-[33%] ml-5 max-md:w-full max-md:ml-0">
-            <span className="bg-white flex w-full grow flex-col items-stretch mx-auto pl-6 pr-3 py-6 rounded max-md:mt-5 max-md:pl-5">
-              <span className="text-slate-900 text-center text-xs font-semibold leading-4 tracking-normal justify-center items-stretch bg-zinc-100 px-2 py-1 rounded-sm">
-                ADVANCED
-              </span>
-              <div className="text-black text-xs font-light mt-2.5">
-                For businessess and teams for 2 and above
-              </div>
-              <div className="bg-blue-900 shrink-0 h-px mt-4" />
-              <div className="text-slate-900 text-4xl font-semibold leading-9 tracking-tight mt-5">
-                ₹99
-              </div>
-              <div className="text-black text-xs font-semibold leading-3 mt-2.5">
-                Per member, per Month
-              </div>
-              <div className="bg-blue-900 shrink-0 h-px mt-4" />
-              <span className="flex items-stretch justify-between gap-0.5 mt-3.5">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/55870557a528b31976f70984247d40d948071bf6b0d94cd1d08619e0ef7849e5?"
-                  className="aspect-[0.92] object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  Everything in Premium plus:
-                </div>
-              </span>
-              <span className="flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/65767272beb8fc19b99189e181e149b9c8ccdb43a279f0dcef16f1698103a5f4?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  Manage your group
-                </div>
-              </span>
-              <span className="flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/43b457096617ae7679e48a3aa48d12c7db701628440bb5fcadbe4981528efc4c?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  View learning activity{" "}
-                </div>
-              </span>
-              <span className="flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/70e87aebd9f94a1b2a878f5f41f79d379bbfb5d1e014173b521ef7cda5090abe?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  Track progress
-                </div>
-              </span>
-              <span className="flex items-stretch justify-between gap-0.5 mt-2">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/c4b006fd07d050a8d2b0c40a804c22567caa9af71c796ccb8ed433eb300ea385?"
-                  className="aspect-square object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  License management tools
-                </div>
-              </span>
-              <span className="flex justify-between gap-0.5 mt-2 items-start">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="https://cdn.builder.io/api/v1/image/assets/TEMP/4428f3e4864a25aba0d0ff0786d2a7857d97990dbae9769de030025f8dbac7b3?"
-                  className="aspect-[0.92] object-contain object-center w-[11px] overflow-hidden shrink-0 max-w-full"
-                />
-                <div className="text-black text-xs leading-3">
-                  Personalized and adaptive learning paths for employees
-                </div>
-              </span>
-              <div className="flex items-stretch justify-between gap-0.5 mt-2.5">
-                <div className="flex basis-[0%] flex-col items-center">
-                  <img
-                    loading="lazy"
-                    alt=""
-                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/9f94b2ec82b81bbed2a133fcaf06bb93cc7cbe365f6bca89cc8d4156e357820a?"
-                    className="aspect-square object-contain object-center w-[11px] overflow-hidden"
-                  />
-                  <img
-                    loading="lazy"
-                    alt=""
+  const [billingCycle, setBillingCycle] = useState('monthly');
 
-                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/f00538925aa07a85457a7d9688e35ea579c14dd95cd2d9539fb202c34c967b81?"
-                    className="aspect-square object-contain object-center w-[11px] overflow-hidden mt-5"
-                  />
+  const plans = [
+    {
+      name: 'Free',
+      price: { monthly: 0, yearly: 0 },
+      description: 'Perfect for individual researchers getting started',
+      features: [
+        '1 active project',
+        'Up to 3 collaborators',
+        'Basic version control',
+        '100 MB storage',
+        'Email support',
+      ],
+      limitations: [
+        'No advanced search',
+        'No PDF export',
+        'Limited history',
+      ],
+      cta: 'Get Started',
+      popular: false,
+    },
+    {
+      name: 'Pro',
+      price: { monthly: 15, yearly: 150 },
+      description: 'For serious researchers and small teams',
+      features: [
+        'Unlimited projects',
+        'Unlimited collaborators',
+        'Advanced version control',
+        '10 GB storage',
+        'Priority email support',
+        'Advanced bibliographic search',
+        'PDF export with styling',
+        'Full version history',
+        'Real-time collaboration',
+      ],
+      limitations: [],
+      cta: 'Start Free Trial',
+      popular: true,
+    },
+    {
+      name: 'Enterprise',
+      price: { monthly: 'Custom', yearly: 'Custom' },
+      description: 'For large teams and institutions',
+      features: [
+        'Everything in Pro',
+        'Unlimited storage',
+        'Dedicated account manager',
+        '24/7 phone support',
+        'Custom integrations',
+        'SSO & advanced security',
+        'Team analytics',
+        'Custom branding',
+        'SLA guarantee',
+      ],
+      limitations: [],
+      cta: 'Contact Sales',
+      popular: false,
+    },
+  ];
+
+  return (
+    <Layout>
+      <div className="container mx-auto px-4 py-16">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-5xl font-bold text-slate-900 mb-4">
+            Choose Your Plan
+          </h1>
+          <p className="text-xl text-slate-600 max-w-2xl mx-auto mb-8">
+            Start free and scale as you grow. All plans include our core collaboration features.
+          </p>
+
+          {/* Billing Toggle */}
+          <div className="inline-flex items-center space-x-4 bg-slate-100 rounded-lg p-1">
+            <button
+              onClick={() => setBillingCycle('monthly')}
+              className={`px-6 py-2 rounded-md font-medium transition-colors ${
+                billingCycle === 'monthly'
+                  ? 'bg-white text-primary shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              onClick={() => setBillingCycle('yearly')}
+              className={`px-6 py-2 rounded-md font-medium transition-colors ${
+                billingCycle === 'yearly'
+                  ? 'bg-white text-primary shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Yearly
+              <Badge variant="success" className="ml-2">
+                Save 17%
+              </Badge>
+            </button>
+          </div>
+        </div>
+
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {plans.map((plan, index) => (
+            <Card
+              key={index}
+              className={`relative ${
+                plan.popular
+                  ? 'border-2 border-primary shadow-xl scale-105'
+                  : 'hover:shadow-lg'
+              } transition-all`}
+            >
+              {plan.popular && (
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-primary text-white px-4 py-1">
+                    Most Popular
+                  </Badge>
                 </div>
-                <span className="flex grow basis-[0%] flex-col items-stretch self-start">
-                  <div className="text-black text-xs leading-3">
-                    Advanced analytics and reporting integrations
-                  </div>
-                  <div className="text-black text-xs leading-3 mt-3">
-                    LMS integrations
-                  </div>
-                </span>
-              </div>
-              <span className="text-white text-center text-xs font-bold leading-3 whitespace-nowrap justify-center items-stretch bg-black mt-3.5 px-11 py-1 rounded-sm max-md:px-5">
-                Request a Demo
-              </span>
-            </span>
+              )}
+
+              <CardHeader className="text-center pb-8">
+                <CardTitle className="text-2xl mb-2">{plan.name}</CardTitle>
+                <CardDescription className="mb-4">{plan.description}</CardDescription>
+                <div className="mb-4">
+                  {typeof plan.price[billingCycle] === 'number' ? (
+                    <>
+                      <span className="text-5xl font-bold text-slate-900">
+                        ${plan.price[billingCycle]}
+                      </span>
+                      <span className="text-slate-600 ml-2">
+                        /{billingCycle === 'monthly' ? 'mo' : 'yr'}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-4xl font-bold text-slate-900">
+                      {plan.price[billingCycle]}
+                    </span>
+                  )}
+                </div>
+                <Link to={plan.name === 'Free' ? '/signup' : '#'}>
+                  <Button
+                    className="w-full"
+                    variant={plan.popular ? 'default' : 'outline'}
+                    size="lg"
+                  >
+                    {plan.cta}
+                  </Button>
+                </Link>
+              </CardHeader>
+
+              <CardContent>
+                <div className="space-y-3 mb-6">
+                  {plan.features.map((feature, i) => (
+                    <div key={i} className="flex items-start space-x-3">
+                      <Check className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm text-slate-700">{feature}</span>
+                    </div>
+                  ))}
+                  {plan.limitations.map((limitation, i) => (
+                    <div key={i} className="flex items-start space-x-3">
+                      <X className="h-5 w-5 text-slate-300 flex-shrink-0 mt-0.5" />
+                      <span className="text-sm text-slate-400">{limitation}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* FAQ Section */}
+        <div className="max-w-3xl mx-auto mt-20">
+          <h2 className="text-3xl font-bold text-slate-900 text-center mb-8">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Can I change plans later?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600">
+                  Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately,
+                  and we'll prorate any charges or credits.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">What payment methods do you accept?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600">
+                  We accept all major credit cards (Visa, MasterCard, American Express) and PayPal.
+                  Enterprise customers can also pay via invoice.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Is there a free trial?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600">
+                  Yes! Pro plans come with a 14-day free trial. No credit card required to start.
+                  You can cancel anytime during the trial period.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">What happens to my data if I cancel?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600">
+                  Your data remains accessible for 30 days after cancellation. You can export all your
+                  documents and research before the data is permanently deleted.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* CTA Section */}
+        <div className="max-w-4xl mx-auto mt-20 bg-gradient-to-r from-primary to-accent rounded-2xl p-12 text-center text-white">
+          <h2 className="text-3xl font-bold mb-4">
+            Ready to Transform Your Research?
+          </h2>
+          <p className="text-lg mb-8 opacity-90">
+            Join thousands of researchers already using Research Sync
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/signup">
+              <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-slate-100">
+                Start Free Trial
+              </Button>
+            </Link>
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+              Contact Sales
+            </Button>
           </div>
         </div>
       </div>
-    </div>
-    </div>
-  )
+    </Layout>
+  );
 }

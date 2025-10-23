@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useCallback } from 'react';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
+import React, { useCallback } from 'react';
 
 const MyQuillEditor = () => {
   // Use callback ref to preserve the Quill instance across renders

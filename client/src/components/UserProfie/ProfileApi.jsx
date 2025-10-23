@@ -10,7 +10,7 @@ export function updateProfile(form) {
     withCredentials: true,
   };
 
-  return axios.post('http://localhost:4000/api/v1/profile', form, config);
+  return axios.post('http://localhost:8080/api/v1/profile', form, config);
 }
   
 //getProfile api
@@ -23,6 +23,6 @@ export function getProfile() {
     withCredentials: true,
   };
 
-  return axios.get('http://localhost:4000/api/v1/getProfile', config);
+  return axios.get('http://localhost:8080/api/v1/getProfile', config);
 }
   

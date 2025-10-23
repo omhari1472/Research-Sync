@@ -1,41 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-*, *::before, *::after {
-  box-sizing: border-box;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-slate-900;
+  }
 }
 
-body {
-  background-color: #F3F3F3;
-  margin: 0;
+@layer components {
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+/* Scrivener-inspired Editor Styles */
+.editor-container {
+  display: flex;
+  height: calc(100vh - 64px);
+  background-color: #f8fafc;
+}
+
+.editor-sidebar {
+  width: 280px;
+  background-color: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
+  transition: width 0.3s ease;
+}
+
+.editor-sidebar.collapsed {
+  width: 0;
+  overflow: hidden;
+}
+
+.editor-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-canvas {
+  flex: 1;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  padding: 2rem;
+}
+
+.editor-paper {
+  max-width: 8.5in;
+  min-height: 11in;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1in;
 }
 
 .container .ql-editor {
-  width: 8.5in;
   min-height: 11in;
-  padding: 1in;
-  margin: 1rem;
-  box-shadow: 0 0 5px 0 rgba(0, 0, 0, .5);
-  background-color: white;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #0f172a;
 }
 
 .container .ql-container.ql-snow {
   border: none;
-  display: flex;
-  justify-content: center;
 }
 
 .container .ql-toolbar.ql-snow {
-  display: flex;
-  justify-content: center;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: white;
+  padding: 0.75rem 1rem;
   position: sticky;
   top: 0;
-  z-index: 1;
-  background-color: #F3F3F3;
-  border: none;
-  box-shadow: 0 0 5px 0 rgba(0, 0, 0, .5);
+  z-index: 10;
+}
+
+.ql-toolbar .ql-stroke {
+  stroke: #475569;
+}
+
+.ql-toolbar .ql-fill {
+  fill: #475569;
+}
+
+.ql-toolbar button:hover .ql-stroke,
+.ql-toolbar button.ql-active .ql-stroke {
+  stroke: #2563eb;
+}
+
+.ql-toolbar button:hover .ql-fill,
+.ql-toolbar button.ql-active .ql-fill {
+  fill: #2563eb;
 }
 
 @page {
